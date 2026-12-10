@@ -43,5 +43,16 @@ docker run --rm edgevision-ai
 
 ## 🗺️ Yol Haritası (Roadmap)
 - [x] **Faz 1:** Spatial Risk Motoru, SQL Analitik Katmanı, Docker, GitHub Actions CI, PRD & Jetson Mimari Dokümanı
-- [ ] **Faz 2:** VLM/LLM doğal dil olay raporlama + Otomatik YOLO veri etiketleme (`auto_labeler.py`) + Fine-tuning
+- [X] **Faz 2:** VLM/LLM doğal dil olay raporlama + Otomatik YOLO veri etiketleme (`auto_labeler.py`) + Fine-tuning
 - [ ] **Faz 3:** FastAPI REST API + Flutter/Dart mobil uyarı ve özet paneli
+
+### Faz 2 Komutları (Auto-Labeling, YOLO Training & VLM Reporter)
+```bash
+# Otomatik YOLO veri etiketleme + Active Learning kuyrugu
+python src/auto_labeler.py
+
+# YOLO egitim ve Jetson TensorRT/ONNX export konfigurasyon dogrulama (dry-run)
+python src/train_yolo.py --export engine --dry-run
+
+# VLM / LLM olay raporlayici (API anahtari yoksa offline NLP modunda calisir)
+python src/vlm_reporter.py
