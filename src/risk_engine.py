@@ -1,4 +1,4 @@
-```python
+python
 from dataclasses import dataclass
 import math
 from typing import List, Tuple
