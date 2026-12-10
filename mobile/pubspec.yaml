@@ -1,0 +1,15 @@
+name: edgevision_mobile
+description: EdgeVision AI endustriyel guvenlik izleme mobil uygulamasi.
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  http: ^1.2.2
+
+flutter:
+  uses-material-design: true
