@@ -41,11 +41,6 @@ docker build -t edgevision-ai .
 docker run --rm edgevision-ai
 ```
 
-## 🗺️ Yol Haritası (Roadmap)
-- [x] **Faz 1:** Spatial Risk Motoru, SQL Analitik Katmanı, Docker, GitHub Actions CI, PRD & Jetson Mimari Dokümanı
-- [X] **Faz 2:** VLM/LLM doğal dil olay raporlama + Otomatik YOLO veri etiketleme (`auto_labeler.py`) + Fine-tuning
-- [ ] **Faz 3:** FastAPI REST API + Flutter/Dart mobil uyarı ve özet paneli
-
 ### Faz 2 Komutları (Auto-Labeling, YOLO Training & VLM Reporter)
 ```bash
 # Otomatik YOLO veri etiketleme + Active Learning kuyrugu
@@ -56,3 +51,19 @@ python src/train_yolo.py --export engine --dry-run
 
 # VLM / LLM olay raporlayici (API anahtari yoksa offline NLP modunda calisir)
 python src/vlm_reporter.py
+
+### Faz 3 Komutları (FastAPI REST API & Flutter Mobil)
+```bash
+# FastAPI sunucusunu yerel ortamda baslat (Swagger arayuzu: [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs))
+uvicorn src.api:app --reload
+
+# Flutter mobil uygulamasini calistir (Flutter SDK kurulu ortamda)
+cd mobile
+flutter pub get
+flutter run
+```
+
+## 🗺️ Yol Haritası (Roadmap)
+- [x] **Faz 1:** Spatial Risk Motoru, SQL Analitik Katmanı, Docker, GitHub Actions CI, PRD & Jetson Mimari Dokümanı
+- [x] **Faz 2:** VLM/LLM doğal dil olay raporlama + Otomatik YOLO veri etiketleme (`auto_labeler.py`) + Fine-tuning & TensorRT export (`train_yolo.py`)
+- [x] **Faz 3:** FastAPI REST API (`src/api.py`) + Flutter/Dart mobil izleme ekranı (`mobile/lib/main.dart`) + Uçtan uca API testleri
